@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Weekly Study Planner</title>
+		<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+		<main class="wrap">
+			<header class="header">
+				<img src="image/black and white icon.png" alt="Study icon left" class="header-img left" />
+				<h1>Weekly Studying Planner</h1>
+				<img src="image/graduation cap with .png" alt="Study icon right" class="header-img right" />
+				<nav class="controls" role="toolbar" aria-label="Planner controls">
+					<button id="saveBtn" aria-label="Save planner (Ctrl+S)" title="Save (Ctrl+S)">Save</button>
+					<button id="clearBtn" aria-label="Clear planner (Ctrl+Shift+C)" title="Clear (Ctrl+Shift+C)">Clear</button>
+					<button id="printBtn" aria-label="Print planner (Ctrl+P)" title="Print (Ctrl+P)">Print</button>
+					<button id="exportBtn" aria-label="Export planner JSON (Ctrl+E)" title="Export JSON (Ctrl+E)">Export JSON</button>
+				</nav>
+
+				<div class="week-controls" aria-hidden="false">
+					<button id="prevWeek" title="Previous week">◀</button>
+					<input id="weekPicker" type="week" aria-label="Select week" />
+					<button id="nextWeek" title="Next week">▶</button>
+				</div>
+
+				<div id="toast" class="toast" aria-live="polite" aria-atomic="true" hidden></div>
+
+
+			</header>
+
+			<section class="grid">
+				<!-- Days: each day box contains three slots -->
+				<div class="day" data-day="Sunday">
+					<h2>Sunday</h2>
+					<label>Morning<textarea data-key="sunday-morning" placeholder="What to study..."></textarea></label>
+					<label>Afternoon<textarea data-key="sunday-afternoon" placeholder="What to study..."></textarea></label>
+					<label>Evening<textarea data-key="sunday-evening" placeholder="What to study..."></textarea></label>
+				</div>
+
+				<div class="day" data-day="Monday">
+					<h2>Monday</h2>
+					<label>Morning<textarea data-key="monday-morning" placeholder="What to study..."></textarea></label>
+					<label>Afternoon<textarea data-key="monday-afternoon" placeholder="What to study..."></textarea></label>
+					<label>Evening<textarea data-key="monday-evening" placeholder="What to study..."></textarea></label>
+				</div>
+
+				<div class="day" data-day="Tuesday">
+					<h2>Tuesday</h2>
+					<label>Morning<textarea data-key="tuesday-morning" placeholder="What to study..."></textarea></label>
+					<label>Afternoon<textarea data-key="tuesday-afternoon" placeholder="What to study..."></textarea></label>
+					<label>Evening<textarea data-key="tuesday-evening" placeholder="What to study..."></textarea></label>
+				</div>
+
+				<div class="day" data-day="Wednesday">
+					<h2>Wednesday</h2>
+					<label>Morning<textarea data-key="wednesday-morning" placeholder="What to study..."></textarea></label>
+					<label>Afternoon<textarea data-key="wednesday-afternoon" placeholder="What to study..."></textarea></label>
+					<label>Evening<textarea data-key="wednesday-evening" placeholder="What to study..."></textarea></label>
+				</div>
+
+				<div class="day" data-day="Thursday">
+					<h2>Thursday</h2>
+					<label>Morning<textarea data-key="thursday-morning" placeholder="What to study..."></textarea></label>
+					<label>Afternoon<textarea data-key="thursday-afternoon" placeholder="What to study..."></textarea></label>
+					<label>Evening<textarea data-key="thursday-evening" placeholder="What to study..."></textarea></label>
+				</div>
+
+				<div class="day" data-day="Friday">
+					<h2>Friday</h2>
+					<label>Morning<textarea data-key="friday-morning" placeholder="What to study..."></textarea></label>
+					<label>Afternoon<textarea data-key="friday-afternoon" placeholder="What to study..."></textarea></label>
+					<label>Evening<textarea data-key="friday-evening" placeholder="What to study..."></textarea></label>
+				</div>
+
+				<div class="day" data-day="Saturday">
+					<h2>Saturday</h2>
+					<label>Morning<textarea data-key="saturday-morning" placeholder="What to study..."></textarea></label>
+					<label>Afternoon<textarea data-key="saturday-afternoon" placeholder="What to study..."></textarea></label>
+					<label>Evening<textarea data-key="saturday-evening" placeholder="What to study..."></textarea></label>
+				</div>
+
+				<div class="notes">
+					<h2>Notes</h2>
+					<textarea id="notes" data-key="notes" placeholder="Additional notes..."></textarea>
+				</div>
+			</section>
+
+			<footer class="footer">
+				<p>Dream big, work hard, Stay Focused.</p>
+			</footer>
+		</main>
+
+		<script src="app.js" defer></script>
+	</body>
+</html>
+

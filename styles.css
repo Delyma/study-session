@@ -1,0 +1,91 @@
+:root{
+  --bg:#f7efe6;
+  --muted:#e9e2da;
+  --accent1:#f8d7da;
+  --accent2:#e6efe9;
+  --accent3:#f7e6d1;
+  --card-border:#3b3b3b;
+  --text:#222;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+.body-fix {}
+body{
+  margin:0;font-family:'Roboto',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+  background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1100px;margin:18px auto;padding:20px}
+.header{display:flex;flex-direction:column;align-items:center;margin-bottom:18px;position:relative}
+.header-img{max-width:100px;height:auto;position:absolute;top:0;background:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.1))}
+.header-img.left{left:0}
+.header-img.right{right:0}
+.header h1{margin:0;font-weight:700;font-size:28px;color:#0b3d91;margin-top:60px}
+.controls{margin-top:10px}
+.controls button{margin-left:8px;padding:8px 12px;border-radius:6px;border:1px solid #ccc;background:white;cursor:pointer}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.day,.notes{background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));border:3px solid var(--card-border);padding:12px;border-radius:6px}
+.day h2{margin:0 0 8px;font-size:18px;text-transform:lowercase}
+.day label{display:block;font-size:13px;margin-bottom:8px}
+.day textarea{width:100%;min-height:48px;resize:vertical;padding:8px;border:1px solid #d0cdc8;border-radius:4px;font-family:inherit}
+.notes{grid-column:2/span 1;min-height:200px}
+.notes h2{margin:0 0 8px}
+.notes textarea{width:100%;min-height:150px;padding:10px;border-radius:6px;border:1px solid #d0cdc8}
+
+.footer{text-align:center;margin-top:18px;color:#0b3d91;background:var(--accent1);padding:10px;border-radius:6px}
+
+/* Focus styles for keyboard navigation */
+button:focus, textarea:focus {
+  outline:3px solid rgba(11,61,145,0.15);
+  box-shadow:0 0 0 3px rgba(11,61,145,0.08);
+}
+button:focus-visible{
+  outline:2px solid #0b3d91;
+}
+
+/* toolbar layout tweak so buttons wrap on small screens */
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Toast notification */
+.toast{
+  position:fixed;right:18px;bottom:18px;background:#0b3d91;color:white;padding:10px 14px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,0.12);z-index:9999;font-weight:500}
+.toast[hidden]{display:none}
+
+/* Week controls */
+.week-controls{display:flex;align-items:center;gap:8px;margin-top:10px}
+.week-controls input[type="week"]{padding:6px;border-radius:6px;border:1px solid #ccc}
+.week-controls button{padding:6px 8px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer}
+
+/* Modal (help) */
+
+.toast .undo-btn{background:transparent;border:1px solid #fff;color:#fff;padding:4px 8px;margin-left:10px;border-radius:4px;cursor:pointer}
+
+/* Small-screen: make toolbar buttons stack and fill width for easy tapping */
+@media (max-width:600px){
+  .controls{flex-direction:column;align-items:stretch}
+  .controls button{width:100%;flex:1 1 auto;margin:4px 0}
+  .week-controls{flex-wrap:wrap}
+}
+
+/* color variations for days to echo the image */
+.grid .day:nth-child(1){background:linear-gradient(#f2f6f1,#eef3ee)}
+.grid .day:nth-child(2){background:linear-gradient(#fdeef0,#feeff1)}
+.grid .day:nth-child(3){background:linear-gradient(#f7ede6,#f7efe8)}
+.grid .day:nth-child(4){background:linear-gradient(#eef7f0,#eef9f2)}
+.grid .day:nth-child(5){background:linear-gradient(#fef0f3,#fff1f5)}
+.grid .day:nth-child(6){background:linear-gradient(#f6efe6,#f7f0ea)}
+.grid .day:nth-child(7){background:linear-gradient(#eef3ea,#f1f6ef)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(1,1fr)}
+  .notes{order:999}
+}
+
+/* print-friendly adjustments */
+@media print{
+  body{background:white}
+  .controls, .footer{display:none}
+  .wrap{padding:0;margin:0}
+  .day, .notes{border:1px solid #000}
+}
